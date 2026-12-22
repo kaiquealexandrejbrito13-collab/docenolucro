@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FCE4E9"><meta name="robots" content="noindex,nofollow"><title>Doce no Lucro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23654735'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23F5EFE6' font-family='sans-serif' font-weight='700'%3ED$%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#FCE4E9;--bl:#FFD6DF;--pk:#F2477A;--pk2:#E23A6D;--cr:#FFF6F1;--ch:#4A2C2A;--mu:#9A7B7B;--sh:0 10px 30px rgba(226,58,109,.10)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ch);background:var(--bg);font:16px/1.45 ui-rounded,"SF Pro Rounded",Nunito,Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 92% 0,#F9C3CF 0,transparent 70%),radial-gradient(50% 40% at 0 100%,#F8BCC6 0,transparent 70%),radial-gradient(40% 30% at 50% 55%,#FFEFF2 0,transparent 70%)}
+h1,h2,h3{margin:.2em 0;font-weight:800;letter-spacing:-.01em}h2{font-size:24px;line-height:1.15}h3{font-size:17px}
+main{padding:14px 16px 120px;max-width:780px;margin:auto}
+.card{background:#fff;border-radius:24px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+label{display:block;font-size:13px;margin:10px 0 4px;color:var(--mu);font-weight:600}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #F6D3DA;border-radius:16px;font:inherit;color:var(--ch);background:var(--cr);outline:0;transition:.2s}
+input:focus,select:focus{border-color:var(--pk);box-shadow:0 0 0 4px #F2477A22}
+button{background:var(--pk);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 0 0;min-height:44px;box-shadow:0 6px 16px #F2477A44;transition:transform .15s,background .2s}
+button:hover{background:var(--pk2)}button:active{transform:scale(.96)}button[disabled]{opacity:.45;box-shadow:none;cursor:default}
+button.ok{background:var(--pk)}button.ghost{background:var(--bl);color:var(--pk2);box-shadow:none}button.ghost:hover{background:#FFC6D3}button.del{background:#fff;color:#C0392B;border:1.5px solid #F3C5C5;box-shadow:none}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.sp{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #FBE9ED}
+.card.sp{cursor:pointer;padding:14px 16px;border:0;transition:transform .2s}.card.sp:hover{transform:translateY(-2px)}
+.num{font-variant-numeric:tabular-nums}.big{font-size:30px;font-weight:800;color:var(--pk)}.err{color:#C0392B}.hint{color:var(--mu);font-size:13px;margin:.3em 0}
+.top{padding:6px 2px 2px}.lg{display:inline-flex;align-items:center;gap:8px;font-size:18px}.lg svg{width:32px;height:32px;padding:6px;border-radius:12px;background:var(--pk);color:#fff}.lg em{font-style:normal;color:var(--pk)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,#FFE3EA,#FFF6F1);overflow:hidden}.hero h2{margin:.1em 0}.art{width:96px;flex:none}
+.eyebrow{margin:0;font-size:12px;font-weight:700;color:var(--pk);text-transform:uppercase;letter-spacing:.08em}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi{margin:0;display:flex;flex-direction:column;gap:6px;padding:14px}.kpi span{font-size:12px;color:var(--mu);font-weight:600}.kpi b{font-size:22px}
+.sec{margin:20px 4px 2px}.sc{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 8px}.sc button{display:inline-flex;align-items:center;gap:8px;margin:0}.sc svg{width:18px;height:18px}
+.two{display:grid}
+.bar{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:center;font-size:13px;margin:12px 0}.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar div{background:#FDE9EE;border-radius:99px;height:10px;overflow:hidden}.bar i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#F9A8BC,var(--pk));transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.rc{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #FBE9ED}.rc i{width:36px;height:36px;border-radius:12px;background:var(--bl);color:var(--pk2);display:grid;place-items:center;flex:none}.rc i svg{width:18px;height:18px}
+.rc div{flex:1;min-width:0}.rc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rc small{color:var(--mu)}
+.note{background:var(--cr);border:1.5px dashed #F4B8C6;box-shadow:none}
+nav{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;background:#fffffff2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:28px;padding:6px;box-shadow:0 12px 32px rgba(226,58,109,.18);z-index:5}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--mu);box-shadow:none;border-radius:22px;margin:0;padding:8px 2px;font-size:11px;font-weight:700;min-height:54px}
+nav button:hover{background:none}nav button.on{color:var(--pk);background:var(--bl)}nav .brand{display:none}
+.v>*{animation:up .45s cubic-bezier(.2,.8,.2,1) both}.v>:nth-child(2){animation-delay:.05s}.v>:nth-child(3){animation-delay:.1s}.v>:nth-child(4){animation-delay:.15s}.v>:nth-child(5){animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}@keyframes grow{from{transform:scaleX(0)}}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ch);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:9;box-shadow:0 8px 24px #0003;animation:tin .3s both,tout .3s 1.5s forwards}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}@keyframes tout{to{opacity:0;transform:translate(-50%,8px)}}
+.sk{border-radius:24px;margin:12px 0;background:linear-gradient(90deg,#fff 25%,#FDE9EE 50%,#fff 75%);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.mo{position:fixed;inset:0;background:#4A2C2A66;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px;z-index:20;animation:fade .2s both}
+.md{background:#fff;border-radius:24px;padding:22px;max-width:340px;width:100%;box-shadow:var(--sh);text-align:center;animation:up .3s both}.md p{margin:0 0 8px;font-weight:700}.md button{margin:8px 4px 0}button.dg{background:#E0475B;box-shadow:0 6px 16px #E0475B44}
+@keyframes fade{from{opacity:0}}
+@media(min-width:900px){nav{top:16px;bottom:16px;left:16px;right:auto;width:220px;flex-direction:column;border-radius:28px;padding:18px 12px;gap:4px}nav .brand{display:block;padding:4px 10px 18px}nav button{flex:none;flex-direction:row;gap:12px;justify-content:flex-start;padding:12px 14px;font-size:15px;min-height:48px}.top{display:none}main{margin-left:260px;max-width:1080px;padding:28px 32px}.kpis{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1.2fr 1fr;gap:16px}.art{width:130px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main id="m"><div class="sk" style="height:120px"></div><div class="sk" style="height:84px"></div><div class="sk" style="height:200px"></div></main><nav id="n"></nav>
+<script>
+"use strict";
+/* ===== Armazenamento: IndexedDB (somente neste navegador) ===== */
+const ST=['ingredients','recipes','settings'];
+let dbp;
+const open=()=>dbp||(dbp=new Promise((s,j)=>{const r=indexedDB.open('doce-no-lucro',1);r.onupgradeneeded=()=>ST.forEach(n=>r.result.createObjectStore(n,{keyPath:'id'}));r.onsuccess=()=>s(r.result);r.onerror=()=>j(r.error)}));
+const tx=async(s,m,f)=>{const db=await open();return new Promise((ok,no)=>{const t=db.transaction(s,m);const q=f(t.objectStore(s));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
+const all=s=>tx(s,'readonly',o=>o.getAll());
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const save=(s,v)=>tx(s,'readwrite',o=>o.put(Object.assign({},v,{id:v.id||uid(),updatedAt:Date.now()})));
+const del=(s,id)=>tx(s,'readwrite',o=>o.delete(id));
+async function expAll(){const d={app:'doce-no-lucro',version:1,exportedAt:new Date().toISOString()};for(const s of ST)d[s]=await all(s);return d}
+async function impAll(d){if(!d||d.app!=='doce-no-lucro'||!ST.every(s=>Array.isArray(d[s])))throw new Error('Arquivo de backup inválido');const db=await open();return new Promise((ok,no)=>{const t=db.transaction(ST,'readwrite');ST.forEach(s=>{const o=t.objectStore(s);o.clear();d[s].forEach(v=>o.put(v))});t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+/* ===== Cálculos (precisão total; arredonda só na exibição) ===== */
+const U={g:['m',1],kg:['m',1000],ml:['v',1],l:['v',1000],un:['u',1]},UN=Object.keys(U);
+/* Leitura de números no padrão brasileiro: 6,50 | 1.000 | 2.500,75 | 0.5 */
+const pp=v=>{if(typeof v==='number')return v;let s=String(v==null?'':v).replace(/\s/g,'').replace(/^R\$/i,'');if(s==='')return 0;if(/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');return/^\d+(\.\d*)?$|^\.\d+$/.test(s)?parseFloat(s):NaN};
+const q=v=>v==null||!isFinite(v)?v:Math.round(v*1e8)/1e8; /* elimina ruído de ponto flutuante (2,3499999 → 2,35) */
+const pn=v=>{const n=pp(v);return isNaN(n)?0:n};
+const fs=v=>typeof v==='number'?String(v).replace('.',','):v;
+const BU={g:'g',kg:'g',ml:'ml',l:'ml',un:'un'};
+const nn=v=>typeof v==='string'&&v.trim()!==''&&!isNaN(Number(v))?Number(v):v;
+const nr=r=>Object.assign({},r,{yield:nn(r.yield),minutes:nn(r.minutes),packaging:nn(r.packaging),indirect:nn(r.indirect),waste:nn(r.waste),items:(r.items||[]).map(x=>Object.assign({},x,{qty:nn(x.qty)}))});
+const nz=v=>{if(v===''||v==null)return'';const n=pp(v);return isNaN(n)?'':n};
+const rn=r=>Object.assign({},r,{yield:nz(r.yield),minutes:nz(r.minutes),packaging:nz(r.packaging),indirect:nz(r.indirect),waste:nz(r.waste),items:r.items.map(x=>Object.assign({},x,{qty:nz(x.qty)}))});
+const bc=i=>i.price/(i.qty*U[i.unit][1]);
+const ic=(i,q,u)=>{if(!i)return null;const a=U[i.unit],b=U[u];return!b||a[0]!==b[0]?null:bc(i)*q*b[1]};
+function rc(r){const m={};S.ings.forEach(i=>m[i.id]=i);let ing=0,bad=0;(r.items||[]).forEach(t=>{const c=ic(m[t.ingId],pn(t.qty),t.unit);c==null||!(pn(t.qty)>0)?bad++:ing+=c});const pk=pn(r.packaging)||0,lab=(pn(r.minutes)||0)/60*(+S.cfg.hourly||0),ind=pn(r.indirect)||0,w=ing*(pn(r.waste)||0)/100,total=q(ing+pk+lab+ind+w),y=pn(r.yield);return{ing,pk,lab,ind,w,total,unit:y>0?q(total/y):null,bad}}
+const pf=(c,m,t,f)=>{const d=1-(m+t)/100;return c==null||d<=0?null:q((c+(f||0))/d)};
+const mg=(p,c,t,f)=>p>0&&c!=null?q(((p*(1-t/100)-c-(f||0))/p)*100):null;
+/* ===== Estado e utilitários ===== */
+const DEF={id:'main',hourly:20,margin:30,tax:5,fixed:0};
+const S={tab:'home',ings:[],recs:[],cfg:DEF,cf:null,ei:null,er:null,pr:null,q:''};
+const $=s=>document.querySelector(s);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=v=>v==null||isNaN(v)?'—':(Math.round(v*1e8)/1e8).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const R4=v=>(Math.round(v*1e8)/1e8).toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:4});
+const P=v=>v==null||isNaN(v)?'—':v.toFixed(1).replace('.',',')+'%';
+const F=(l,h)=>`<div><label>${l}</label>${h}</div>`;
+const inp=(f,v,x)=>`<input data-f="${f}" value="${E(v)}" ${x||''}>`;
+const num=(f,v,x)=>inp(f,v,'inputmode="decimal" autocomplete="off" '+(x||''));
+const sel=(f,v,o)=>`<select data-f="${f}">${o.map(([k,l])=>`<option value="${E(k)}"${k===v?' selected':''}>${E(l)}</option>`).join('')}</select>`;
+const L=(a,b)=>`<div class="sp"><span>${a}</span><b class="num">${b}</b></div>`;
+const B=(a,l,c,x)=>`<button class="${c||''}" data-a="${a}" ${x||''}>${l}</button>`;
+const UO=UN.map(u=>[u,u]);
+const iv=f=>f.name&&pn(f.qty)>0&&f.price!==''&&pn(f.price)>=0&&!isNaN(pp(f.qty))&&!isNaN(pp(f.price));
+const BD=(r,c)=>{const m={};S.ings.forEach(i=>m[i.id]=i);return r.items.map(x=>{const i=m[x.ingId],k=ic(i,pn(x.qty),x.unit);return k==null||!(pn(x.qty)>0)?'':L(E(i.name)+' · '+E(x.qty)+' '+x.unit,R(k))}).join('')+(c.pk?L('Embalagem',R(c.pk)):'')+(c.lab?L('Mão de obra',R(c.lab)):'')+(c.ind?L('Custos indiretos',R(c.ind)):'')+(c.w?L('Desperdício',R(c.w)):'')};
+/* ===== Telas ===== */
+const sv=p=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={home:sv('<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),ing:sv('<path d="M8 3h8v3H8zM6 6h12v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9 11h6"/>'),rec:sv('<path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h6M8 12h6"/>'),pre:sv('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>'),more:sv('<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>'),cup:sv('<path d="M5 12h14l-1.8 8a1 1 0 0 1-1 .8H7.8a1 1 0 0 1-1-.8z"/><path d="M6 12a6 6 0 0 1 12 0"/><circle cx="12" cy="4.4" r="1.3"/>')};
+const LOGO=`<span class="lg">${I.cup}<b>Doce no <em>Lucro</em></b></span>`;
+const ART='<svg class="art" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="110" rx="40" ry="6" fill="#F2477A" opacity=".12"/><path d="M26 66h68l-8 40a6 6 0 0 1-6 5H40a6 6 0 0 1-6-5z" fill="#FFC9D6"/><path d="M36 66h6l3 44h-4zM57 66h6l-1 45h-4zM78 66h6l-4 44h-4z" fill="#F7A8BC" opacity=".6"/><path d="M22 66c0-22 17-36 38-36s38 14 38 36z" fill="#F2477A"/><path d="M30 60c8-8 18-8 26 0s18 8 26 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="60" cy="24" r="8" fill="#E23A6D"/><circle cx="58" cy="22" r="2.5" fill="#fff" opacity=".6"/></svg>';
+const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'hoje':d===1?'ontem':new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),1900)}
+const home=()=>{const rs=S.recs.map(r=>({r,c:rc(r)})).filter(x=>x.c.unit!=null),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,cu=avg(rs.map(x=>x.c.unit)),pm=avg(rs.map(x=>pf(x.c.unit,+S.cfg.margin,+S.cfg.tax,+S.cfg.fixed)).filter(v=>v!=null)),mx=Math.max(0,...rs.map(x=>x.c.unit)),
+rcnt=[...S.ings.map(i=>({n:i.name,t:i.updatedAt,k:'Ingrediente',a:'ing'})),...S.recs.map(r=>({n:r.name,t:r.updatedAt,k:'Receita',a:'rec'}))].sort((a,b)=>b.t-a.t).slice(0,4),K=(l,v)=>`<div class="card kpi"><span>${l}</span><b class="num">${v}</b></div>`;
+return`<div class="card hero"><div><p class="eyebrow">Minha confeitaria</p><h2>Olá! Vamos organizar sua confeitaria?</h2><p class="hint">${!S.ings.length?'Comece cadastrando seu primeiro ingrediente.':!S.recs.length?'Agora monte sua primeira receita.':'Abra Preços para descobrir quanto cobrar.'}</p></div>${ART}</div>
+<div class="kpis">${K('Receitas',S.recs.length)}${K('Ingredientes',S.ings.length)}${K('Custo médio por unidade',R(cu))}${K('Preço médio sugerido',R(pm))}</div>
+<div><h3 class="sec">Atalhos</h3><div class="sc">${[['ing','Novo ingrediente','newIng'],['rec','Nova receita','newRec'],['pre','Calcular preço','']].map(([t,l,n])=>`<button class="ghost" data-a="go" data-t="${t}" data-n="${n}">${I[t]}${l}</button>`).join('')}</div></div>
+<div class="two"><div class="card"><h3>Custo por unidade</h3>${rs.length?rs.sort((a,b)=>b.c.unit-a.c.unit).slice(0,5).map(x=>`<div class="bar"><span>${E(x.r.name)}</span><div><i style="--w:${Math.max(4,x.c.unit/mx*100)}%"></i></div><b class="num">${R(x.c.unit)}</b></div>`).join(''):'<p class="hint">Cadastre uma receita para ver o custo de cada produto.</p>'}</div>
+<div class="card"><h3>Atividade recente</h3>${rcnt.length?rcnt.map(x=>`<div class="rc"><i>${I[x.a]}</i><div><b>${E(x.n)}</b><small>${x.k} · ${ago(x.t)}</small></div></div>`).join(''):'<p class="hint">Suas últimas alterações aparecem aqui.</p>'}</div></div>
+<div class="card note"><b>Faça backup dos seus dados</b><p class="hint">Tudo fica salvo só neste navegador e pode ser perdido se os dados do site forem apagados. Use Mais → Exportar backup com frequência.</p></div>`};
+const ingLive=()=>{const f=S.ei,v=iv(f);return(v?`<p class="hint">Custo-base: ${R4(bc({unit:f.unit,qty:pn(f.qty),price:pn(f.price)}))} por ${f.unit==='kg'?'g':f.unit==='l'?'ml':f.unit}</p>`:'')+(f.history&&f.history.length?`<p class="hint">Histórico: ${f.history.map(h=>R(h.price)+' / '+h.qty+h.unit).join(' → ')}</p>`:'')+B('saveIng','Salvar','ok',v?'':'disabled')+B('cancel','Cancelar','ghost')+(f.id?B('delIng','Excluir','del'):'')};
+const ingList=()=>{const q=(S.q||'').toLowerCase(),a=S.ings.filter(i=>i.name.toLowerCase().includes(q)).sort((x,y)=>x.name.localeCompare(y.name));return S.ings.length?a.map(i=>`<div class="card sp" data-a="editIng" data-id="${i.id}"><b>${E(i.name)}</b><span class="num">${R(i.price)} / ${i.qty}${i.unit}</span></div>`).join(''):'<p class="hint">Nenhum ingrediente ainda. Cadastre o primeiro para começar.</p>'};
+const ing=()=>{const f=S.ei;if(f)return`<h2>Ingredientes</h2><div class="card">${F('Nome (ex.: leite condensado)',inp('ei.name',f.name))}<div class="row">${F('Quantidade comprada (ex.: 395)',num('ei.qty',f.qty))}${F('Unidade',sel('ei.unit',f.unit,UO))}</div>${F('Preço pago (R$)',num('ei.price',f.price))}<div id="live">${ingLive()}</div></div>`;return`<h2>Ingredientes</h2><input placeholder="Buscar ingrediente" data-f="q" value="${E(S.q)}">${B('newIng','+ Novo ingrediente')}<div id="lst">${ingList()}</div>`};
+const recLive=()=>{const r=S.er,c=rc(r),v=r.name&&pn(r.yield)>0;return(c.bad?`<p class="err">${c.bad} item(ns) pendente(s): quantidade vazia, ingrediente removido ou unidade incompatível (ex.: g com ml).</p>`:'')+BD(r,c)+L('Custo do lote',R(c.total))+L('Custo por unidade',R(c.unit))+B('saveRec','Salvar','ok',v?'':'disabled')+B('cancel','Cancelar','ghost')+(r.id?B('dupRec','Duplicar','ghost')+B('delRec','Excluir','del'):'')};
+const rec=()=>{const r=S.er;if(!r)return`<h2>Receitas</h2>${B('newRec','+ Nova receita')}${S.recs.length?'':'<p class="hint">Nenhuma receita ainda. Cadastre ingredientes e depois monte sua primeira ficha.</p>'}${S.recs.map(x=>`<div class="card sp" data-a="editRec" data-id="${x.id}"><b>${E(x.name)}</b><span class="num">${R(rc(x).unit)} / un</span></div>`).join('')}`;const o=S.ings.map(i=>[i.id,i.name]);return`<h2>${r.id?'Editar receita':'Nova receita'}</h2><div class="card">${F('Nome do produto (ex.: brigadeiro)',inp('er.name',r.name))}<div class="row">${F('Rendimento (unidades)',num('er.yield',r.yield))}${F('Tempo de preparo (min)',num('er.minutes',r.minutes))}</div><div class="row">${F('Embalagens (R$ no lote)',num('er.packaging',r.packaging))}${F('Custos indiretos (R$)',num('er.indirect',r.indirect))}</div>${F('Desperdício (% sobre ingredientes)',num('er.waste',r.waste))}<h3>Ingredientes</h3>${r.items.map((x,n)=>`<div class="row" style="align-items:end">${F('Ingrediente',sel(`er.items.${n}.ingId`,x.ingId,o))}${F('Qtd',num(`er.items.${n}.qty`,x.qty))}${F('Un.',sel(`er.items.${n}.unit`,x.unit,UO))}<button class="del" style="flex:0 0 auto" data-a="rmItem" data-n="${n}">✕</button></div>`).join('')}${S.ings.length?B('addItem','+ Adicionar ingrediente','ghost'):'<p class="hint">Cadastre ingredientes primeiro.</p>'}<div id="live">${recLive()}</div></div>`};
+function prParts(){const p=S.pr,r=S.recs.find(x=>x.id===p.id);if(!r)return['','',''];const c=rc(r),m=pn(p.m),t=pn(p.t),f=pn(p.fx),pr=pf(c.unit,m,t,f);
+const r1=pr==null?'<p class="err">Margem + taxas chegam a 100% ou mais: o preço fica inviável. Reduza os percentuais.</p>':`<p class="hint">Preço recomendado por unidade</p><div class="big num">${R(pr)}</div><p class="hint">Sugestões de preço comercial:</p>`+[Math.ceil(pr*2)/2,Math.floor(pr)+(pr<=Math.floor(pr)+.9?.9:1.9)].map(s=>L(R(s),'margem '+P(mg(s,c.unit,t,f)))).join('');
+const man=pn(p.man);return[r1,pr!=null&&man>0?L('Diferença para o calculado',R(man-pr))+L('Margem com esse preço',P(mg(man,c.unit,t,f))):'',[20,30,40,50].map(x=>L('Margem '+x+'%',R(pf(c.unit,x,t,f)))).join('')]}
+const pre=()=>{const p=S.pr,r=S.recs.find(x=>x.id===p.id);let h=`<h2>Precificação</h2><select data-f="pr.id"><option value="">Escolha uma receita</option>${S.recs.map(x=>`<option value="${x.id}"${x.id===p.id?' selected':''}>${E(x.name)}</option>`).join('')}</select>${S.recs.length?'':'<p class="hint">Cadastre uma receita para calcular o preço.</p>'}`;
+if(r){const c=rc(r),q=prParts();h+=`<div class="card"><h3>Custos</h3>${L('Ingredientes',R(c.ing))}${L('Embalagem',R(c.pk))}${L('Mão de obra',R(c.lab))}${L('Indiretos',R(c.ind))}${L('Desperdício',R(c.w))}${L('Custo do lote',R(c.total))}${L('Custo por unidade',R(c.unit))}${c.bad?'<p class="err">Há itens pendentes: o custo pode estar incompleto.</p>':''}</div><div class="card"><div class="row">${F('Margem desejada (%)',num('pr.m',p.m,'max="99"'))}${F('Taxas (%)',num('pr.t',p.t))}${F('Taxa fixa (R$)',num('pr.fx',p.fx))}</div><div id="r1">${q[0]}</div>${F('Preço manual (opcional)',num('pr.man',p.man))}<div id="r2">${q[1]}</div></div><div class="card"><h3>Simulador</h3><div id="r3">${q[2]}</div></div>`}return h};
+const more=()=>{const c=S.cf;return`<h2>Mais</h2><div class="card"><h3>Precificação padrão</h3>${F('Valor da sua hora de trabalho (R$)',num('cf.hourly',c.hourly))}<div class="row">${F('Margem (%)',num('cf.margin',c.margin))}${F('Taxas (%)',num('cf.tax',c.tax))}${F('Taxa fixa (R$)',num('cf.fixed',c.fixed))}</div>${B('saveCfg','Salvar','ok')}</div><div class="card"><h3>Backup</h3><p><b>Seus dados ficam salvos somente neste navegador, neste aparelho.</b> Se você limpar os dados do site ou trocar de navegador ou de aparelho, eles podem ser perdidos. Exporte um backup com frequência e guarde o arquivo em local seguro.</p>${B('exp','Exportar backup')}<label>Restaurar backup</label><input type="file" id="imp" accept="application/json"></div>`};
+const V={home,ing,rec,pre,more},TABS=[['home','Início'],['ing','Ingredientes'],['rec','Receitas'],['pre','Preços'],['more','Mais']];
+function render(){if(S.failed){$('#m').innerHTML='<p class="err">Não foi possível abrir o armazenamento deste navegador. Abra o endereço no Chrome ou no Safari, fora de aba anônima.</p>';$('#n').innerHTML='';return}
+$('#m').innerHTML=`<div class="top">${LOGO}</div><div class="v">${V[S.tab]()}</div>`;$('#n').innerHTML=`<div class="brand">${LOGO}</div>`+TABS.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-t="${k}">${I[k==='home'?'home':k]}<span>${l}</span></button>`).join('')}
+function live(){if(S.tab==='pre'){const q=prParts();['r1','r2','r3'].forEach((id,i)=>{const e=$('#'+id);if(e)e.innerHTML=q[i]})}else if(S.tab==='ing'&&!S.ei){$('#lst').innerHTML=ingList()}else{const e=$('#live');if(e)e.innerHTML=S.tab==='ing'?ingLive():recLive()}}
+async function load(){try{const[a,b,c]=await Promise.all([all('ingredients'),all('recipes'),all('settings')]);S.ings=a.map(i=>Object.assign({},i,{qty:nn(i.qty),price:nn(i.price)}));S.recs=b.map(nr);S.cfg=c[0]||DEF}catch(e){S.failed=1}}
+/* ===== Ações ===== */
+/* Confirmação própria (não depende do confirm() do navegador, que pode ser bloqueado) */
+function ask(msg){return new Promise(r=>{const d=document.createElement('div');d.className='mo';d.innerHTML=`<div class="md" role="alertdialog" aria-modal="true"><p>${E(msg)}</p><button class="ghost" data-k="0">Manter</button><button class="dg" data-k="1">Sim, excluir</button></div>`;d.onclick=e=>{const k=e.target.dataset.k;if(k!==undefined||e.target===d){d.remove();r(k==='1')}};document.body.appendChild(d);d.querySelector('.ghost').focus()})}
+const A={
+tab(d){S.tab=d.t;S.ei=S.er=null;if(d.t==='pre')S.pr={id:'',m:fs(S.cfg.margin),t:fs(S.cfg.tax),fx:fs(S.cfg.fixed),man:''};if(d.t==='more')S.cf={hourly:fs(S.cfg.hourly),margin:fs(S.cfg.margin),tax:fs(S.cfg.tax),fixed:fs(S.cfg.fixed)};render();scrollTo(0,0)},
+newIng(){S.ei={name:'',qty:'',unit:'g',price:''};render()},
+editIng(d){{const i=S.ings.find(i=>i.id===d.id);S.ei=Object.assign({},i,{qty:fs(i.qty),price:fs(i.price)})}render()},
+cancel(){S.ei=S.er=null;render()},
+async saveIng(){const f=S.ei,p=S.ings.find(i=>i.id===f.id),h=(p&&p.history||[]).slice();if(p&&(p.price!==pn(f.price)||p.qty!==pn(f.qty)))h.push({price:p.price,qty:p.qty,unit:p.unit,date:p.updatedAt});await save('ingredients',Object.assign({},f,{qty:pn(f.qty),price:pn(f.price),history:h}));S.ei=null;await load();render();toast('Ingrediente salvo')},
+async delIng(){const i=S.ei,u=S.recs.some(r=>(r.items||[]).some(x=>x.ingId===i.id));if(await ask(u?`"${i.name}" é usado em receitas. Excluir mesmo assim?`:`Excluir "${i.name}"?`)){await del('ingredients',i.id);S.ei=null;await load();render();toast('Ingrediente excluído')}},
+newRec(){S.er={name:'',yield:'',minutes:'',packaging:'',indirect:'',waste:'',items:[]};render()},
+editRec(d){const r=S.recs.find(x=>x.id===d.id);S.er=Object.assign({},r,{yield:fs(r.yield),minutes:fs(r.minutes),packaging:fs(r.packaging),indirect:fs(r.indirect),waste:fs(r.waste),items:(r.items||[]).map(x=>Object.assign({},x,{qty:fs(x.qty)}))});render()},
+addItem(){const i=S.ings[0];S.er.items.push({ingId:i.id,qty:'',unit:BU[i.unit]});render()},
+rmItem(d){S.er.items.splice(+d.n,1);render()},
+async saveRec(){await save('recipes',rn(S.er));S.er=null;await load();render();toast('Receita salva')},
+async dupRec(){await save('recipes',Object.assign({},rn(S.er),{id:undefined,name:S.er.name+' (cópia)'}));S.er=null;await load();render();toast('Receita duplicada')},
+async delRec(){if(await ask(`Excluir "${S.er.name}"?`)){await del('recipes',S.er.id);S.er=null;await load();render();toast('Receita excluída')}},
+async saveCfg(){const c=S.cf;await save('settings',{id:'main',hourly:pn(c.hourly)||0,margin:pn(c.margin)||0,tax:pn(c.tax)||0,fixed:pn(c.fixed)||0});await load();S.cf={hourly:fs(S.cfg.hourly),margin:fs(S.cfg.margin),tax:fs(S.cfg.tax),fixed:fs(S.cfg.fixed)};render();toast('Configurações salvas')},
+async exp(){const b=new Blob([JSON.stringify(await expAll())],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='doce-no-lucro-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove()}
+};
+A.go=d=>{A.tab({t:d.t});if(d.n)A[d.n]()};
+async function imp(el){const f=el.files[0];if(!f)return;try{if(confirm('Restaurar substitui todos os dados atuais. Continuar?')){await impAll(JSON.parse(await f.text()));await load();S.cf={hourly:fs(S.cfg.hourly),margin:fs(S.cfg.margin),tax:fs(S.cfg.tax),fixed:fs(S.cfg.fixed)};render();alert('Backup restaurado.')}}catch(x){alert(x.message)}el.value=''}
+function setP(p,v){const k=p.split('.');let o=S;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v;return k[k.length-1]}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])Promise.resolve(A[b.dataset.a](b.dataset)).catch(x=>alert('Erro: '+x.message))});
+document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.f;if(!f)return;const k=setP(f,t.value);if(f==='pr.id'){render();return}if(k==='ingId'){const it=S.ings.find(i=>i.id===t.value);if(it)setP(f.replace('ingId','unit'),BU[it.unit]);render();return}live()});
+document.addEventListener('change',e=>{if(e.target.id==='imp')imp(e.target)});
+(async()=>{await load();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}render()})();
+</script></body></html>
